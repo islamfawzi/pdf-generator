@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Visit Request</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #333;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+        }
+        .header-left {
+            text-align: left;
+        }
+        .header-right {
+            text-align: right;
+        }
+        .header-center {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .title-section {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .request-id-section {
+            text-align: left;
+            margin: 20px 0;
+            word-wrap: break-word;
+        }
+        .request-id-section p {
+            margin: 2px 0;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .details-table td {
+            padding: 6px;
+            border: 1px solid #ddd;
+        }
+        .details-table .label {
+            font-weight: bold;
+            background-color: #f2f2f2;
+            width: 25%;
+        }
+        .visitors-section h2 {
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .visitors-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .visitors-table th, .visitors-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        .visitors-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .qr-code {
+            width: 80px;
+            height: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <p th:text="${generationDate}">01-10-25</p>
+    </div>
+    <div class="header-center">
+        <p>Visit Request for Special Sites</p>
+    </div>
+    <div class="header-right">
+        <p>center3</p>
+    </div>
+</div>
+
+<div class="title-section">
+    <span>طلب الزيارة للمواقع المخصصة | Visit Request for Special Sites</span>
+</div>
+
+<div class="request-id-section">
+    <p th:text="${requestId}">EPT8007248</p>
+    <p><a th:href="${requestUrl}" th:text="${requestUrl}">https://...</a></p>
+</div>
+
+<table class="details-table">
+    <tr>
+        <td class="label">Requester Name</td>
+        <td th:text="${requesterName}">Mohammed Sayeed Uddin Khan</td>
+    </tr>
+    <tr>
+        <td class="label">Requester Mobile No</td>
+        <td th:text="${requesterMobile}">966504660847</td>
+    </tr>
+    <tr>
+        <td class="label">Site Type</td>
+        <td th:text="${siteType}">DC</td>
+    </tr>
+    <tr>
+        <td class="label">District</td>
+        <td th:text="${district}">RIYADH</td>
+    </tr>
+    <tr>
+        <td class="label">Entry Location</td>
+        <td th:text="${entryLocation}">RDC103</td>
+    </tr>
+    <tr>
+        <td class="label">Visit Date (From)</td>
+        <td th:text="${visitDateFrom}">2025-10-01</td>
+    </tr>
+    <tr>
+        <td class="label">Visit Date (To)</td>
+        <td th:text="${visitDateTo}">2025-10-20</td>
+    </tr>
+    <tr>
+        <td class="label">Reason Of Visit</td>
+        <td th:text="${reasonForVisit}">Site Survey</td>
+    </tr>
+    <tr>
+        <td class="label">Escort Name</td>
+        <td th:text="${escortName}">Mohammed Sayeed Uddin Khan</td>
+    </tr>
+    <tr>
+        <td class="label">Escort Email</td>
+        <td th:text="${escortEmail}">saymkhan@center3.com</td>
+    </tr>
+</table>
+
+<div class="visitors-section">
+    <h2>Visitors List</h2>
+    <table class="visitors-table">
+        <thead>
+        <tr>
+            <th>Visitor Name</th>
+            <th>Mobile Number</th>
+            <th>Id Number</th>
+            <th>Qr Code</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="visitor : ${visitors}">
+            <td th:text="${visitor.name}">Ahsan Ali Siddiqui</td>
+            <td th:text="${visitor.mobileNumber}">+966558505329</td>
+            <td th:text="${visitor.idNumber}">2605033766</td>
+            <td>
+                <img class="qr-code" th:src="${visitor.qrCodeBase64}" alt="QR Code"/>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
